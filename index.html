@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch | AI Movie Assistant</title>
+    <meta name="description" content="Your personal AI movie curator. Generate ideas and reviews instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">CineMatch</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#generator">Idea Gen</a>
+            <a href="#review">Reviewer</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="fade-in-up">Discover Your <br><span class="gradient-text">Next Obsession</span></h1>
+                <p class="fade-in-up delay-1">AI-powered curation for the true cinephile. Generate unique movie plots or
+                    get instant thoughts on trending films.</p>
+                <div class="cta-group fade-in-up delay-2">
+                    <a href="#generator" class="btn btn-primary">Start Curating</a>
+                    <a href="#review" class="btn btn-secondary">Analyze Films</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="generator" class="feature-section">
+            <div class="card glass-card">
+                <h2><span class="icon">✨</span> Movie Idea Generator</h2>
+                <p>Stuck in a creative rut? Let our engine dream up a plot for you.</p>
+
+                <div class="wizard-container">
+                    <!-- Step 1: Language Selection -->
+                    <div id="step-1" class="wizard-step active">
+                        <h3>Select Your Cinema Region</h3>
+                        <div class="language-grid">
+                            <div class="lang-card" data-lang="en">
+                                <span class="emoji">🌎</span>
+                                <h4>Hollywood</h4>
+                                <p>Global / English</p>
+                            </div>
+                            <div class="lang-card" data-lang="hi">
+                                <span class="emoji">🇮🇳</span>
+                                <h4>Bollywood</h4>
+                                <p>Hindi</p>
+                            </div>
+                            <div class="lang-card" data-lang="ta">
+                                <span class="emoji">🧨</span>
+                                <h4>Kollywood</h4>
+                                <p>Tamil</p>
+                            </div>
+                            <div class="lang-card" data-lang="te">
+                                <span class="emoji">🎬</span>
+                                <h4>Tollywood</h4>
+                                <p>Telugu</p>
+                            </div>
+                            <div class="lang-card" data-lang="kn">
+                                <span class="emoji">🌲</span>
+                                <h4>Sandalwood</h4>
+                                <p>Kannada</p>
+                            </div>
+                            <div class="lang-card" data-lang="gu">
+                                <span class="emoji">🪁</span>
+                                <h4>Gollywood</h4>
+                                <p>Gujarati</p>
+                            </div>
+                            <div class="lang-card" data-lang="mr">
+                                <span class="emoji">🥁</span>
+                                <h4>Marathi</h4>
+                                <p>M-Town</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Genre & Generate -->
+                    <div id="step-2" class="wizard-step hidden-right">
+                        <div class="step-header">
+                            <button id="back-btn" class="btn-icon">← Back</button>
+                            <h3>Choose Genre</h3>
+                        </div>
+
+                        <div class="genre-grid">
+                            <div class="genre-option selected" data-value="scifi">Sci-Fi</div>
+                            <div class="genre-option" data-value="noir">Neo-Noir</div>
+                            <div class="genre-option" data-value="horror">Cosmic Horror</div>
+                            <div class="genre-option" data-value="romance">Romance</div>
+                            <div class="genre-option" data-value="action">Action-Masala</div>
+                        </div>
+
+                        <button id="generate-idea-btn" class="btn btn-glow full-width">Generate <span
+                                id="selected-lang-display">English</span> Concept</button>
+                    </div>
+                </div>
+
+                <div id="idea-output" class="output-area hidden">
+                    <div class="loader hidden"></div>
+                    <div class="content"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review" class="feature-section alt-layout">
+            <div class="card glass-card">
+                <h2><span class="icon">🎬</span> Instant Reviewer</h2>
+                <p>Paste a movie title to get a latent-space analysis.</p>
+
+                <div class="input-group">
+                    <input type="text" id="movie-input" placeholder="Enter movie title (e.g. Inception)...">
+                    <button id="generate-review-btn" class="btn btn-glow-blue">Analyze</button>
+                </div>
+
+                <div id="review-output" class="output-area hidden">
+                    <div class="loader hidden"></div>
+                    <div class="content"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CineMatch AI. Crafted for the future of film.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
