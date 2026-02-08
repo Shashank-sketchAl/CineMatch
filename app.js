@@ -1,5 +1,13 @@
 // CineMatch Logic
 document.addEventListener('DOMContentLoaded', () => {
+
+
+
+
+
+
+
+
     // --- State Management ---
     let state = {
         language: 'en',
@@ -85,6 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// --- Helper Functions ---
+
 function simulateGeneration(outputElement, content) {
     const loader = outputElement.querySelector('.loader');
     const contentDiv = outputElement.querySelector('.content');
@@ -103,6 +113,104 @@ function simulateGeneration(outputElement, content) {
         contentDiv.style.transition = 'opacity 0.5s';
         requestAnimationFrame(() => contentDiv.style.opacity = 1);
     }, 1500);
+}
+
+function setupVoiceControl() {
+    const voiceBtn = document.getElementById('voice-btn');
+    const voiceStatus = document.getElementById('voice-status');
+
+    // Check browser support
+    if (!('webkitSpeechRecognition' in window)) {
+        if (voiceBtn) voiceBtn.style.display = 'none';
+        console.log("Web Speech API not supported");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.continuous = false;
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+
+    let isListening = false;
+
+    voiceBtn.addEventListener('click', () => {
+        if (isListening) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    });
+
+    recognition.onstart = () => {
+        isListening = true;
+        voiceBtn.classList.add('listening');
+        voiceStatus.textContent = "Listening...";
+        voiceStatus.classList.remove('hidden');
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        voiceBtn.classList.remove('listening');
+        setTimeout(() => {
+            if (!isListening) voiceStatus.classList.add('hidden');
+        }, 2000);
+    };
+
+    recognition.onresult = (event) => {
+        const command = event.results[0][0].transcript.toLowerCase().trim();
+        voiceStatus.textContent = `"${command}"`;
+        console.log("Voice Command:", command);
+        processCommand(command);
+    };
+
+    function processCommand(command) {
+        // Language Selection
+        if (command.includes('select') && (command.includes('language') || command.includes('wood') || command.includes('film'))) {
+            const langs = {
+                'hollywood': 'en',
+                'bollywood': 'hi',
+                'tollywood': 'te',
+                'kollywood': 'ta',
+                'sandalwood': 'kn',
+                'mollywood': 'ta',
+                'gujarati': 'gu',
+                'marathi': 'mr'
+            };
+
+            for (const [key, code] of Object.entries(langs)) {
+                if (command.includes(key)) {
+                    const card = document.querySelector(`.lang-card[data-lang="${code}"]`);
+                    if (card) card.click();
+                    return;
+                }
+            }
+        }
+
+        // Genre Selection
+        if (command.includes('select') || command.includes('genre')) {
+            const genres = ['scifi', 'noir', 'horror', 'romance', 'action'];
+            for (const genre of genres) {
+                if (command.includes(genre)) {
+                    const option = document.querySelector(`.genre-option[data-value="${genre}"]`);
+                    if (option) option.click();
+                    return;
+                }
+            }
+        }
+
+        // Navigation & Actions
+        if (command.includes('back') || command.includes('go back')) {
+            document.getElementById('back-btn').click();
+        } else if (command.includes('generate') || command.includes('create') || command.includes('idea')) {
+            document.getElementById('generate-idea-btn').click();
+        } else if (command.includes('reset') || command.includes('start over')) {
+            location.reload();
+        } else if (command.includes('reviewer') || command.includes('review')) {
+            document.querySelector('a[href="#review"]').click();
+        } else if (command.includes('generator')) {
+            document.querySelector('a[href="#generator"]').click();
+        }
+    }
 }
 
 function generatePlot(genre, lang) {
